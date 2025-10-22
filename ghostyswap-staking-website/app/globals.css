@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --poppins-font-family: "Poppins", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+body {
+  color: white;
+  background: #00070d url("/bg.png");
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+#app {
+  display: grid;
+  min-height: 100vh;
+  justify-items: center;
+
+  @apply app-mobile lg:app-desktop;
+}
+
+@layer components {
+  .app-desktop {
+    grid-template-columns: 218px 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: "sidebar main";
+  }
+
+  .app-mobile {
+    grid-template-columns: 1fr;
+    grid-template-rows: 80px auto;
+    grid-template-areas:
+      "header"
+      "main";
+  }
+
+  .blue-gradient {
+    @apply bg-gradient-to-b from-[#84ADFF] to-[#2169F5];
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Apply the animation to an element */
+  .element-spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+.block-border {
+  border: 1px solid;
+  border-color: #ffffff12;
+}
+
+.gradient-border {
+  border: 1px solid;
+  border-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.913) 0%,
+    rgba(255, 255, 255, 0.708) 29.9%,
+    rgba(255, 255, 255, 0.124) 57.9%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+header {
+  grid-area: header;
+}
+
+header:has(#menu-button[data-active]) {
+  @apply bg-block backdrop-blur-sm;
+}
+
+footer {
+  grid-area: footer;
+}
+
+#sidebar {
+  grid-area: sidebar;
+
+  @apply flex-col items-center gap-[min(50vh,104px)] px-5 py-6 bg-block sticky hidden lg:flex;
+}
+
+.container {
+  @apply px-4;
+}
+
+main {
+  grid-area: main;
+  @apply p-8 px-4 lg:px-8;
+}
+
+.history-table {
+  @apply w-full;
+}
+
+.history-table thead td {
+  @apply text-[#FFFFFF66] text-[0.813rem] p-2;
+}
+
+.history-table tbody tr td {
+  @apply p-3;
+}
+
+.history-table tbody tr:nth-child(odd) td:first-child {
+  border-radius: 12px 0 0 12px;
+  @apply bg-[#1C2832DE] border border-r-0 border-[#FFFFFF14] block;
+}
+
+.history-table tbody tr:nth-child(odd) td {
+  @apply bg-[#1C2832DE] border border-l-0 border-r-0 border-[#FFFFFF14];
+}
+
+.history-table tbody tr:nth-child(odd) td:last-child {
+  border-radius: 0 12px 12px 0;
+  @apply bg-[#1C2832DE] border border-l-0 border-[#FFFFFF14] block;
+}
+
+.history-table tbody td {
+  text-transform: capitalize;
+}
+
+.outline-button {
+  @apply rounded-full px-[17px] py-3 border border-[#FFFFFF1F];
+}
+
+.primary-button {
+  @apply rounded-full px-[17px] py-3 bg-gradient-to-b from-[#518CFF] to-[#2169F5] text-white;
+  @apply transition-all ease-in-out duration-300 hover:shadow-xl;
+}
+
+.primary-button:disabled {
+  @apply text-[#FFFFFF66] bg-gradient-to-b from-[#518CFF20] to-[#2169F520];
+}
+
+.mini-button {
+  @apply rounded-full px-2 py-1 bg-gradient-to-b from-[#518CFF] to-[#2169F5] text-white text-[0.625rem];
+  @apply transition-all ease-in-out duration-300 hover:shadow-xl;
+}
+
+.outline-transparent-button {
+  @apply rounded-[10px] px-4 py-3 border border-[#FFFFFF24] bg-[#FFFFFF11];
+}
